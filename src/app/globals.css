@@ -1,26 +1,140 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* === 吉卜力色板 ===
+ * 名字保留 candy/mint/lemon/coral/sky-soft 不变（避免全局改 class），
+ * 颜色全部换成吉卜力色族：
+ *   candy   → 阳光黄（主 CTA）
+ *   mint    → 草地绿
+ *   lemon   → 麦秆金
+ *   coral   → 夕阳橙
+ *   sky-soft→ 天空蓝
+ */
+@theme {
+  /* 主色 - 阳光黄（替代原淡紫） */
+  --color-candy-50: #fff9e8;
+  --color-candy-100: #fef0c7;
+  --color-candy-200: #fce29a;
+  --color-candy-300: #f7d06a;
+  --color-candy-400: #f0b842;
+  --color-candy-500: #e09b1f;
+  --color-candy-600: #b87a14;
+  --color-candy-700: #8a5a10;
+
+  /* 辅色 - 草地绿 */
+  --color-mint-100: #e8f3d6;
+  --color-mint-200: #cfe5b0;
+  --color-mint-300: #a8cf85;
+  --color-mint-400: #7fb35c;
+  --color-mint-500: #5a8f3e;
+
+  /* 点缀 - 麦秆金 */
+  --color-lemon-100: #faf0d2;
+  --color-lemon-300: #f0d77a;
+  --color-lemon-400: #e5bd4a;
+  --color-lemon-500: #c69a25;
+
+  /* 强调 - 夕阳橙 */
+  --color-coral-100: #fbe2cc;
+  --color-coral-300: #f0a874;
+  --color-coral-400: #e88547;
+  --color-coral-500: #c95f24;
+
+  /* 天空蓝 */
+  --color-sky-soft-100: #d8ecf2;
+  --color-sky-soft-300: #8fc8d6;
+  --color-sky-soft-500: #4a9eb5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* 滚动条 - 改成柔和棕调 */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(74 63 46 / 0.12);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(224 155 31 / 0.5);
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.08);
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgb(224 155 31 / 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 全局动画保留 */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
+/* 吉卜力专属：飘云 */
+@keyframes drift {
+  0% { transform: translateX(-20px) translateY(0); }
+  50% { transform: translateX(20px) translateY(-10px); }
+  100% { transform: translateX(-20px) translateY(0); }
+}
+
+.animate-float-in { animation: float-in 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-pop { animation: pop 200ms ease-out; }
+.animate-wiggle { animation: wiggle 400ms ease-in-out; }
+.animate-slide-up-fade { animation: slide-up-fade 240ms cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+
+/* 字体 - 标题/装饰用衬线楷体感，正文系统字体 */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-handwritten: "Ma Shan Zheng", "Kaiti SC", "STKaiti", KaiTi,
+    "PingFang SC", serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Hiragino Mincho ProN",
+    "PingFang SC", serif;
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* 仅用在标题/装饰 - 通过 .font-handwritten 应用 */
+.font-handwritten {
+  font-family: var(--font-handwritten);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.font-serif-cn {
+  font-family: var(--font-serif);
+}
+
+/* 纸张纹理 - 给某些卡片加 */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(224 155 31 / 0.04) 0, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgb(74 158 181 / 0.04) 0, transparent 50%);
 }
